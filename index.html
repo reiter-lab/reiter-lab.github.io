@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musculoskeletal Biomechanics Lab</title>
+<meta name="description" content="The Musculoskeletal Biomechanics Lab at Saint Louis University works to optimize treatment for musculoskeletal injuries.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#15203a;--soft:#55607a;--line:#d9deea;--blue:#003da5;--field:#003da5;--rose:#ffb3a3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h2{font-size:clamp(30px,3.4vw,42px);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:600;line-height:1.3}
+a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.soft{color:var(--soft)}
+.pad{padding-inline:clamp(20px,5vw,72px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--bg);padding:10px}
+.rail{position:fixed;inset:0 auto 0 0;width:232px;padding:0 28px 36px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;z-index:5}
+.rail .name{display:block;padding-top:28px;transition:opacity .3s,visibility .3s}.rail .name.off{opacity:0;visibility:hidden}.rail .name img{display:block;width:100%;height:auto}
+.rail ul{margin-block:20px;border-left:1px solid var(--line)}
+.rail li a{display:flex;align-items:center;min-height:44px;padding-left:18px;margin-left:-1px;border-left:3px solid transparent;color:var(--soft);text-decoration:none;transition:color .2s,border-color .2s}
+.rail li a:hover{color:var(--ink)}
+.rail li a[aria-current]{color:var(--blue);border-color:var(--blue);font-weight:600}
+.rail p{font-size:14px;line-height:1.45}
+main,footer{margin-left:232px}
+@media(max-width:900px){
+html{scroll-padding-top:52px}
+.rail{position:sticky;top:0;width:auto;padding:0;background:var(--bg);border-bottom:1px solid var(--line)}
+.rail .name,.rail p{display:none}
+.rail ul{display:flex;margin:0;overflow-x:auto;border:0;padding:0 8px;scrollbar-width:none}
+.rail li{flex:none}
+.rail li a{min-height:50px;padding:0 12px;margin:0;border-left:0;border-bottom:3px solid transparent;font-size:16px}
+main,footer{margin-left:0}}
+</style>
+<a class="skip" href="#research">Skip to content</a>
+<nav class="rail" aria-label="Sections">
+  <a class="name off" href="#home"><img src="img/logo-blue.png" width="480" height="611" alt="Musculoskeletal Biomechanics Lab, home"></a>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#people">People</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#join">Join us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="soft">Saint Louis University<br>Biomedical Engineering</p>
+</nav>
+
+<main>
+<style>
+#home{background:var(--field);color:#fff;min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding-block:56px}
+#home h1{font-size:clamp(34px,4.3vw,60px);font-weight:500;line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
+#home p{margin-top:24px;max-width:32em;font-size:19px;line-height:1.5;color:#dfe8ff}
+#home img{display:block;width:100%;max-width:430px;height:auto;justify-self:center}
+.ctl{color:#dfe8ff;font-size:15px;line-height:1.45;padding:6px 20px 18px}
+.ctl label{display:flex;line-height:1.25;align-items:center;gap:0 14px;min-height:44px;font-size:16px;color:#fff}
+.ctl input{flex:0 1 220px;min-width:90px;width:220px;height:44px;margin:0;accent-color:var(--rose)}
+.ctl p{max-width:44em}
+@media(max-width:900px){#home{min-height:0;grid-template-columns:minmax(0,1fr);padding-block:40px 56px}#home img{order:-1;width:210px;justify-self:start}}
+</style>
+<section id="home" class="pad">
+  <div>
+    <h1>Our mission is to optimize treatment for musculoskeletal injuries</h1>
+    <p>We study how healthy tendon and muscle work, what changes with injury or disease, and what helps them recover, using everything from preclinical models to wearable sensors in people.</p>
+  </div>
+  <img src="img/logo-white.png" width="900" height="1145" alt="Musculoskeletal Biomechanics Lab logo: a figure in a circle and square, half muscle and half skeleton">
+</section>
+
+<style>
+.sec{padding-block:clamp(64px,10vh,120px);border-bottom:1px solid var(--line);max-width:1240px}
+.intro{max-width:38em;margin-bottom:36px;font-size:19px}
+.sec>h2{margin-bottom:clamp(28px,4vw,48px)}
+.topic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:8px 40px;padding-block:26px;border-top:1px solid var(--line)}
+.topic p{max-width:38em}
+@media(max-width:640px){.topic{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.thrust{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:26px 48px;align-items:start;padding-block:44px;border-top:1px solid var(--line)}
+.thrust h3{font-size:clamp(23px,2.3vw,30px);font-weight:500;line-height:1.2;letter-spacing:-.015em}
+.thrust>div>p{margin-top:14px;max-width:36em}
+.demo{background:var(--field)}
+.demo canvas{display:block;width:100%;height:220px}
+.demo #gait{height:clamp(270px,30vw,360px)}
+@media(max-width:1000px){.thrust{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="research" class="sec pad">
+  <h2>Research</h2>
+  <div class="thrust">
+    <div>
+      <h3>Track movement with wearable sensors</h3>
+      <p>We measure how people move, and how their tissues carry load, in the places they actually live and exercise. That helps us understand healthy movement, follow recovery after injury and judge how well a treatment is working.</p>
+    </div>
+    <div class="demo">
+      <canvas id="gait" role="img" aria-label="Side view of a person moving, with leg muscles lighting up as they switch on and earlier poses trailing behind"></canvas>
+      <div class="ctl">
+        <label>Walk <input id="speed" type="range" min="0" max="100" value="0" aria-label="Speed, from walk to run"> Run</label>
+        <p>Leg muscles light up as they switch on through each stride.</p>
+      </div>
+    </div>
+  </div>
+  <div class="thrust">
+    <div>
+      <h3>Investigate treatment strategies for injured tissue</h3>
+      <p>We study how tissue changes with injury and healing, combining biological, structural and mechanical testing, to find out which treatments best restore function.</p>
+    </div>
+    <div class="demo">
+      <canvas id="heal" role="img" aria-label="Drawing of tendon fibers that are tangled at an injury and line up as healing advances"></canvas>
+      <div class="ctl">
+        <label>Injured tendon <input id="time" type="range" min="0" max="100" value="15" aria-label="Healing, from injured tendon to healed tendon"> Healed tendon</label>
+        <p>Tendon fibers after injury start out tangled. They gradually line up as the tendon heals, but rarely as neatly as before.</p>
+      </div>
+    </div>
+  </div>
+  <div class="thrust">
+    <div>
+      <h3>Develop biomechanical testing techniques</h3>
+      <p>Some of the measurements we need don’t exist yet, so we build them. We develop new ways to test how tissue behaves under load, from the benchtop to the living body.</p>
+    </div>
+    <div class="demo">
+      <canvas id="tendon" role="img" aria-label="Drawing of muscle fibers narrowing into a tendon, with a wave traveling along them"></canvas>
+      <div class="ctl">
+        <label>Low load <input id="load" type="range" min="0" max="100" value="25" aria-label="Tendon load, from low to high"> High load</label>
+        <p>One example: a small vibration travels faster along a tendon when the tendon carries more load.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pi{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px 44px;padding-bottom:52px}
+.pi h3{font-size:26px;font-weight:500;letter-spacing:-.01em}
+.pi p{max-width:42em}.pi h3+p{margin-bottom:16px}.pi p+p{margin-top:14px}
+.shot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e6ebf6}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:32px 24px;margin-top:24px}
+.team li{line-height:1.35;font-weight:500}.team .shot{margin-bottom:12px}
+.team span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+@media(max-width:640px){.pi{grid-template-columns:minmax(0,1fr)}.pi .shot{width:180px}.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
+</style>
+<section id="people" class="sec pad">
+  <h2>People</h2>
+  <!-- Headshots: put each photo in img/people/ and change "placeholder.svg" to its file name, such as "fisher.jpg". Portrait 4:5 photos fit best. -->
+  <div class="pi">
+    <img class="shot" src="img/people/alex-reiter.jpg" alt="Alex Reiter">
+    <div><h3>Alex J. Reiter, PhD</h3><p class="soft">Principal Investigator<br>Assistant Professor of Biomedical Engineering</p>
+      <p>Before his academic career, Dr. Reiter served on active duty in the U.S. Army as an aviation operations officer and helicopter pilot, and he still serves part-time in the Army Reserve. That experience drives his commitment to treating the overuse and traumatic injuries that affect military and civilian communities alike.</p>
+      <p>He holds a BS from the United States Military Academy and an MS and PhD from Washington University in St. Louis, all in mechanical engineering, and completed postdoctoral training at the University of Wisconsin–Madison.</p>
+      <p><a href="https://www.slu.edu/science-and-engineering/academics/biomedical-engineering/faculty/reiter-alex.php">Faculty profile</a></p>
+    </div>
+  </div>
+  <h3>Research team</h3>
+  <!-- To add a person, copy one <li> line. To remove someone, delete theirs. -->
+  <ul class="team">
+    <li><img class="shot" src="img/people/fisher-adkisson.jpg" alt="">Fisher Adkisson<span>PhD student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/fuad-enam.jpg" alt="">Fuad Al Hasan Bin Enam<span>PhD student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/trent-hardwick.jpg" alt="">Trent Hardwick<span>PhD student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/alvin-patel.jpg" alt="">Alvin Patel<span>MS student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Lindsay Rehme<span>MS student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/brady-huggins.jpg" alt="">Brady Huggins<span>MPH student</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Aditi Sivakumar Mahij<span>BS student, Medical Sciences</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Aidan Pike<span>BS student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Caleb Gall<span>BS student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Clara Gillen<span>BS student, Health Sciences</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">David Garrison<span>BS student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Eeshana Bhuvanesh<span>BS student, Neuroscience</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Brandon Kluesner<span>BS student, Biomedical Engineering</span></li>
+    <li><img class="shot" src="img/people/megan-thompson.jpg" alt="">Megan Thompson<span>Physical therapy student</span></li>
+    <li><img class="shot" src="img/people/charlie-minerd.jpg" alt="">Charlie Minerd<span>Medical student</span></li>
+    <li><img class="shot" src="img/people/elena-woo.jpg" alt="">Elena Woo<span>Medical student</span></li>
+    <li><img class="shot" src="img/people/placeholder.svg" alt="">Ivan Prokopiv<span>Medical student</span></li>
+  </ul>
+</section>
+
+<style>
+.pubs{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px}
+.pubs a{font-size:clamp(20px,2.2vw,26px);font-weight:500;padding-block:8px}
+</style>
+<section id="publications" class="sec pad">
+  <h2>Publications</h2>
+  <div class="pubs">
+    <a href="https://scholar.google.com/citations?user=MpTvvv0AAAAJ&amp;hl=en">See our publications on Google Scholar</a>
+  </div>
+</section>
+
+<section id="join" class="sec pad">
+  <h2>Join us</h2>
+  <p class="intro">Students in the lab own their projects, with clear goals, regular meetings and the freedom to make mistakes and learn from them. We work as a team, and you are encouraged to get involved in projects beyond your own.</p>
+  <div class="topic"><h3>Graduate students</h3><p>We are often looking for graduate students to join the team who are highly motivated and independent learners. Email Dr. Reiter with the kinds of projects that excite you, the skills you want to develop, and the experiences you bring.</p></div>
+  <div class="topic"><h3>Undergraduate students</h3><p>We are always finding ways to give undergraduates experiential learning opportunities through hands-on research projects. To ask about openings, email Dr. Reiter with what interests you and what you hope to learn.</p></div>
+  <div class="topic"><h3>Postdocs, medical students and residents</h3><p>We are always interested in hearing from exceptional postdocs, medical students and residents. Email Dr. Reiter with your background, your research interests and how you could contribute to the lab.</p></div>
+  <div class="topic"><h3>Service members, veterans and their families</h3><p>As a member of the military himself, Dr. Reiter would be glad to hear from you, whether you want to join the lab or pursue a degree at SLU.</p></div>
+</section>
+
+<style>
+#contact{background:var(--field);color:#fff;padding-block:clamp(56px,9vh,100px)}
+#contact a{color:#fff}
+#contact .mail{display:inline-block;margin:22px 0 26px;font-size:clamp(21px,3vw,34px);font-weight:500;overflow-wrap:anywhere}
+#contact p{color:#dfe8ff}
+</style>
+<section id="contact" class="pad">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:alex.j.reiter@slu.edu">alex.j.reiter@slu.edu</a>
+  <p>Department of Biomedical Engineering<br>Saint Louis University<br>3511 Laclede Ave, St. Louis, MO 63103</p>
+</section>
+</main>
+
+<script>
+{
+// Highlight the section being read
+const links=[...document.querySelectorAll('.rail li a')], secs=links.map(a=>document.querySelector(a.hash));
+const row=document.querySelector('.rail ul'); let cur=-1;
+const brand=document.querySelector('.rail .name'), home=document.getElementById('home');
+const mark=()=>{
+  brand.classList.toggle('off',home.getBoundingClientRect().bottom>innerHeight*.45);
+  let i=0; secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.35)i=k});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
+  if(i===cur)return; cur=i;
+  links.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  row.scrollTo({left:links[i].offsetLeft-60});
+};
+addEventListener('scroll',mark,{passive:true}); addEventListener('resize',mark); mark();
+
+// Tendon drawing: muscle on the left narrows into tendon, then meets bone
+const cv=document.getElementById('tendon'), cx=cv.getContext('2d'), load=document.getElementById('load');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, N=34;
+let W=0,H=0,pos=still?.62:.1,last=0,seen=false,raf=0;
+const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+const half=u=>{const pull=load.value/100;
+  return H*(.44-(.335+.045*pull)*ease((u+.05)/.55)+.16*ease((u-.8)/.24))};
+const draw=()=>{
+  cx.clearRect(0,0,W,H);
+  const g=cx.createLinearGradient(0,0,W,0);
+  g.addColorStop(0,'#ff9d8a');g.addColorStop(.32,'#ffb3a3');g.addColorStop(.52,'#fff');g.addColorStop(1,'#fff');
+  cx.strokeStyle=g; cx.lineWidth=W<600?1:1.3;
+  const slack=1-load.value/100;
+  for(let i=0;i<N;i++){
+    const k=i/(N-1)*2-1; cx.beginPath();
+    for(let x=0;x<=W+4;x+=4){
+      const u=x/W, d=(u-pos)/.055;
+      const y=H/2+k*half(u)+Math.exp(-d*d)*Math.cos(d*2.6)*H*.075+Math.sin(u*70+i*.5)*slack*H*.004;
+      x?cx.lineTo(x,y):cx.moveTo(x,y);
+    }
+    cx.stroke();
+  }
+};
+// The wave repeats on its own; the slider sets how fast it travels
+const step=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000);last=t;
+  pos+=dt*(.2+.95*Math.sqrt(load.value/100)); if(pos>1.45)pos=-.15;
+  draw(); go2()};
+const go2=()=>{if(seen&&!still&&!raf)raf=requestAnimationFrame(step)};
+const size=()=>{const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);draw()};
+const ro=new ResizeObserver(size); ro.observe(cv); size();
+load.addEventListener('input',()=>{if(still)draw()});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=performance.now();go2()}).observe(cv);
+
+// Healing drawing: short fibers, tangled near the injury, aligning as the slider moves
+{
+const c=document.getElementById('heal'), q=c.getContext('2d'), time=document.getElementById('time');
+let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const F=Array.from({length:520},()=>({x:rnd()*1.06-.03,y:rnd(),a:(rnd()-.5)*Math.PI*1.1,b:rnd()-.5,cell:rnd()<.16})).sort((m,n)=>m.cell-n.cell);
+const paint=()=>{
+  const r=Math.min(2,devicePixelRatio||1), w=c.clientWidth,h=c.clientHeight, t=time.value/100;
+  c.width=w*r;c.height=h*r;q.setTransform(r,0,0,r,0,0);q.lineCap='round';
+  const len=Math.max(20,w*.045);
+  for(const f of F){
+    const d=(f.x-.5)/.2, hurt=Math.exp(-d*d), mess=hurt*(1-.88*t);
+    q.save();q.translate(f.x*w,h*.1+f.y*h*.8);q.rotate(f.a*mess);
+    if(f.cell){q.fillStyle='#8fb4ff';q.beginPath();q.ellipse(0,0,5,2.2,0,0,7);q.fill()}
+    else{q.strokeStyle=`rgba(255,${255-76*mess},${255-92*mess},.8)`;q.lineWidth=1.4;q.beginPath();q.moveTo(-len,0);q.quadraticCurveTo(0,f.b*len*1.4*mess,len,0);q.stroke()}
+    q.restore();
+  }
+};
+time.addEventListener('input',paint); const rh=new ResizeObserver(paint); rh.observe(c); paint();
+}
+
+// Walking and running figure. Each curve is a Fourier series over one stride, fitted to recorded motion:
+//   walk legs, pelvis and muscle activity: OpenSim example "Gait10dof18musc" (opensim-org/opensim-models)
+//   run, and arm swing: motion-capture clips from DeepMimic (MIT License, (c) 2018 Xue Bin Peng)
+//   Muscle timing for running is approximate. Lengths in meters, angles in radians.
+{
+const D={"walk":{"hip":[0.1159,0.3799,0.0021,-0.0953,-0.0409,-0.0261,0.0415,-0.0077,-0.003,-0.0079,0.0051,0.0004,0.0052],"knee":[0.3654,0.0598,-0.3784,-0.3796,0.0335,-0.0693,0.1079,-0.031,-0.0001,-0.0212,0.0175,-0.0002,0.0106,-0.0038,-0.0006],"ank":[0.0253,-0.0948,0.0252,0.0263,-0.0364,-0.0477,-0.0272,0.0063,0.0289,0.0218,-0.0041,-0.0063,-0.0009,0.0031,0.0121],"trunk":[0.06,-0.0,-0.0,0.0075,-0.0072,0.0,0.0],"py":[0.8931,-0.0,-0.0,-0.0085,-0.0146,-0.0,-0.0,0.0002,-0.0002],"dx":[-0.0,0.0,-0.0,-0.0081,0.0087,-0.0,0.0,-0.001,-0.0004],"sh":[-0.066,-0.3203,0.0211,-0.0114,-0.023,-0.0102,0.0063,-0.0012,-0.0009],"el":[0.3244,-0.1969,-0.0044,0.017,0.0042,0.0161,-0.0014],"q":[0.2951,0.187,0.1304,-0.1171,0.0961,-0.129,-0.0661,-0.0565,-0.0952,0.0221,0.0021,0.0413,0.054],"h":[0.3295,0.0194,0.1527,0.1702,0.1143,-0.0023,0.1174,0.0277,0.0098,-0.0189,0.0264,0.0456,0.0107],"c":[0.3609,-0.2962,-0.0199,0.2388,0.0554,0.0165,0.0026,0.0217,0.0172,-0.0129,0.0642,0.0428,0.0157],"t":[0.2715,0.2295,0.0039,-0.0381,0.1644,-0.0169,0.1838,0.0075,-0.0261,-0.0697,-0.0817,-0.0307,-0.0044],"T":1.233,"L":1.304},"run":{"hip":[0.1621,0.6953,-0.0291,-0.1626,-0.0923,-0.049,-0.0548,0.0287,0.0113,0.0036,-0.0056,0.0058,0.0072],"knee":[0.8397,0.0135,-0.5425,-0.4892,0.0987,-0.0553,-0.1287,0.0324,0.0329,0.0211,-0.0251,-0.0011,0.0032,-0.0073,0.0214],"ank":[-0.2153,0.2584,0.2377,-0.2363,-0.1091,0.078,-0.0744,0.0055,0.0409,-0.0113,-0.0115,0.0182,0.0099,-0.014,-0.0019],"trunk":[0.17,-0.0,-0.0,-0.0159,-0.0772,-0.0,-0.0],"py":[0.8796,0.0,0.0,0.0597,-0.0169,-0.0,0.0,0.004,0.0035],"dx":[-0.0,-0.0,-0.0,0.0043,0.0366,-0.0,0.0,-0.0037,-0.0058],"sh":[-0.1216,-0.8794,0.2739,-0.1074,-0.0779,0.0043,0.0178,0.0311,-0.0202],"el":[1.1501,-0.0033,0.298,0.1684,0.0164,0.0624,-0.0184],"q":[0.2304,0.371,0.1205,0.1913,0.139,0.0604,0.0831,0.0099,0.0304,-0.0,0.0071,-0.0004,0.0011],"h":[0.26,0.3897,-0.0848,0.1336,-0.1062,-0.0324,-0.0852,-0.0574,-0.0637,-0.0216,-0.0461,0.0068,-0.0266],"c":[0.2304,0.267,0.2843,-0.0148,0.236,-0.0791,0.0655,-0.0317,-0.004,-0.0042,-0.0058,0.0002,-0.0011],"t":[0.3811,-0.0952,-0.4598,-0.0688,0.0758,0.0609,-0.0018,0.0383,-0.0176,0.0306,-0.018,0.0232,-0.0182],"T":0.8,"L":2.415}};
+const c=document.getElementById('gait'), q=c.getContext('2d'), sp=document.getElementById('speed');
+const TH=.42,SH=.42,TR=.5,mix=(a,b,t)=>a+(b-a)*t,mod=p=>p-Math.floor(p);
+let w=0,h=0,S=1,p=.3,v=0,seen=false,raf=0,t0=0,F={};
+const blend=()=>{for(const k in D.walk){const a=D.walk[k],b=D.run[k];F[k]=Array.isArray(a)?a.map((x,i)=>mix(x,b[i],v)):mix(a,b,v)}};
+const at=(k,p)=>{const C=F[k],a=2*Math.PI*p;let y=C[0];for(let i=1,n=1;i<C.length;i+=2,n++)y+=C[i]*Math.cos(n*a)+C[i+1]*Math.sin(n*a);return y};
+const go=(o,a,l)=>[o[0]+Math.sin(a)*l*S,o[1]+Math.cos(a)*l*S];
+const leg=(o,p)=>{const a=at('hip',p),k=a-at('knee',p),f=k+at('ank',p),kn=go(o,a,TH),an=go(kn,k,SH),
+  pt=(x,y)=>[an[0]+(x*Math.cos(f)+y*Math.sin(f))*S,an[1]+(y*Math.cos(f)-x*Math.sin(f))*S];
+  return{o,kn,an,k,p,he:pt(-.05,.055),ball:pt(.12,.055),toe:pt(.18,.045)}};
+const arm=(sh,p,l)=>{const a=at('sh',p)+l*.3,e=go(sh,a,.28);return[sh,e,go(e,a+at('el',p),.25)]};
+const pose=(p,x)=>{const o=[x+at('dx',p)*S,h*.92-at('py',p)*S],l=at('trunk',p),sh=go(o,Math.PI-l,TR);
+  return{o,sh,hd:go(sh,Math.PI-l*.6,.2),A:leg(o,p),B:leg(o,p+.5),ra:arm(sh,p,l),rb:arm(sh,p+.5,l)}};
+const line=(...P)=>{q.beginPath();P.forEach((m,i)=>i?q.lineTo(...m):q.moveTo(...m));q.stroke()};
+// A muscle belly between two points along a bone, bulging to one side
+const belly=(a,b,s,e,off,wd,act)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);act=Math.max(0,Math.min(1,act));
+  q.save();q.translate(a[0],a[1]);q.rotate(Math.atan2(dy,dx));q.translate(l*(s+e)/2,-off*S);
+  q.fillStyle=`rgba(255,${200-65*act},${190-75*act},${.25+.75*act})`;q.beginPath();q.ellipse(0,0,l*(e-s)/2,wd*S*(1+.2*act),0,0,7);q.fill();q.restore()};
+const limb=(L,al)=>{q.globalAlpha=al;const m=mod(L.p);
+  belly(L.o,L.kn,.06,.94,.045,.045,at('q',m));belly(L.o,L.kn,.08,.95,-.045,.04,at('h',m));
+  belly(L.kn,L.an,.02,.58,-.042,.04,at('c',m));belly(L.kn,L.an,.08,.7,.024,.018,at('t',m));
+  const ca=go(L.kn,L.k,SH*.52),n=[-Math.cos(L.k)*.045*S,Math.sin(L.k)*.045*S];
+  q.strokeStyle='#fff';q.lineWidth=.011*S;line([ca[0]+n[0],ca[1]+n[1]],L.he);
+  q.lineWidth=.02*S;line(L.o,L.kn,L.an);line(L.an,L.he,L.ball,L.toe);line(L.an,L.ball);
+  for(const j of[L.o,L.kn,L.an]){q.fillStyle='#003da5';q.lineWidth=.012*S;q.beginPath();q.arc(...j,.022*S,0,7);q.fill();q.stroke()}
+  q.globalAlpha=1};
+const render=()=>{
+  blend();q.clearRect(0,0,w,h);const x=w*.74,L=F.L*S,gap=.125;q.lineJoin=q.lineCap='round';
+  q.strokeStyle='rgba(255,255,255,.4)';q.lineWidth=1;line([0,h*.92+1],[w,h*.92+1]);
+  // Earlier poses stay where they happened, like a motion-capture trail
+  for(let g=Math.floor(p/gap)*gap;(p-g)*L<x+S*.5;g-=gap){
+    const gx=x-(p-g)*L,al=Math.max(0,Math.min(1,gx/x))*.38*Math.min(1,(p-g)/gap);if(al<=.01)continue;
+    const P=pose(g,gx);q.globalAlpha=al;q.lineWidth=Math.max(1,.007*S);
+    q.strokeStyle='#ffb3a3';line(P.o,P.B.kn,P.B.an,P.B.toe);q.strokeStyle='#fff';line(P.hd,P.sh,P.o,P.A.kn,P.A.an,P.A.toe)}
+  q.globalAlpha=1;const P=pose(p,x);
+  q.strokeStyle='rgba(255,255,255,.5)';q.lineWidth=.02*S;line(...P.rb);limb(P.B,.5);
+  q.strokeStyle='#fff';q.lineWidth=.024*S;line(P.o,P.sh);limb(P.A,1);q.strokeStyle='#fff';q.lineWidth=.02*S;line(...P.ra);
+  q.fillStyle='#003da5';q.lineWidth=.02*S;q.beginPath();q.arc(...P.hd,.095*S,0,7);q.fill();q.stroke()};
+const tick=t=>{raf=0;const dt=Math.min(.05,(t-t0)/1000);t0=t;v+=(sp.value/100-v)*(1-Math.exp(-dt*3));p+=dt/F.T;render();wake()};
+const wake=()=>{if(seen&&!still&&!raf)raf=requestAnimationFrame(tick)};
+sp.addEventListener('input',()=>{if(still){v=sp.value/100;render()}});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;t0=performance.now();wake()}).observe(c);
+const fit=()=>{const r=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;S=h/1.95;c.width=w*r;c.height=h*r;q.setTransform(r,0,0,r,0,0);render()};
+const rg=new ResizeObserver(fit);rg.observe(c);fit();
+}
+}
+</script>
+</body>
+</html>
